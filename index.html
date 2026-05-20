@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonderful Events – Indian Decoration Specialists</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9903A;
+    --gold-light: #F0C86A;
+    --crimson: #8B1A1A;
+    --deep: #1A0A00;
+    --ivory: #FDF6E3;
+    --maroon: #6B0F1A;
+    --saffron: #E8750A;
+    --rose: #D4556A;
+    --bg: #0D0500;
+    --card: #1C0A03;
+    --border: rgba(201,144,58,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--ivory);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,5,0,0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 70px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold-light); letter-spacing: 0.04em; }
+  .nav-logo span { color: var(--saffron); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c4a87a; text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { background: linear-gradient(135deg, var(--gold), #8B5E0A); color: var(--deep); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; border: none; padding: 0.55rem 1.4rem; border-radius: 2px; cursor: pointer; transition: opacity 0.3s; }
+  .nav-cta:hover { opacity: 0.85; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--gold); border-radius: 2px; display: block; }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; padding: 100px 5vw 60px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(139,26,26,0.18) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 20% 80%, rgba(232,117,10,0.10) 0%, transparent 60%), radial-gradient(ellipse 50% 70% at 80% 20%, rgba(201,144,58,0.12) 0%, transparent 60%); }
+  .mandala-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(700px, 100vw); opacity: 0.04; animation: spin-slow 60s linear infinite; }
+  @keyframes spin-slow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+  .hero-ornament { font-size: 1.4rem; color: var(--gold); letter-spacing: 0.5em; margin-bottom: 1.5rem; animation: fadeUp 1s ease both; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1.1; color: var(--ivory); animation: fadeUp 1s 0.2s ease both; margin-bottom: 0.3rem; }
+  .hero h1 em { font-style: italic; background: linear-gradient(135deg, var(--gold-light), var(--saffron)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: #c9a87a; font-style: italic; animation: fadeUp 1s 0.4s ease both; margin: 1rem 0 2.5rem; }
+  .hero-divider { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; animation: fadeUp 1s 0.5s ease both; }
+  .hero-divider::before, .hero-divider::after { content: ''; flex: 1; max-width: 120px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+  .hero-divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+  .hero-divider-diamond { color: var(--gold); font-size: 0.7rem; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 1s 0.6s ease both; }
+  .btn-primary { background: linear-gradient(135deg, var(--gold), #8B5E0A); color: var(--deep); padding: 0.85rem 2.5rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; border: none; border-radius: 2px; cursor: pointer; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 4px 20px rgba(201,144,58,0.3); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,144,58,0.4); }
+  .btn-secondary { background: transparent; color: var(--gold-light); padding: 0.85rem 2.5rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400; border: 1px solid rgba(201,144,58,0.5); border-radius: 2px; cursor: pointer; text-decoration: none; transition: all 0.3s; }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(201,144,58,0.08); }
+  .hero-stats { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; margin-top: 4rem; animation: fadeUp 1s 0.8s ease both; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--gold-light); display: block; line-height: 1; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: #8a7060; margin-top: 0.3rem; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  section { padding: 6rem 5vw; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin-bottom: 1rem; }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: #a08878; max-width: 600px; line-height: 1.8; }
+
+  #services { background: var(--card); position: relative; }
+  #services::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .services-header { margin-bottom: 3.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5px; border: 1px solid var(--border); }
+  .service-card { background: rgba(26,10,0,0.6); padding: 2.5rem 2rem; border: 1px solid var(--border); transition: background 0.4s, transform 0.3s; position: relative; overflow: hidden; cursor: pointer; }
+  .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(to right, var(--gold), var(--saffron)); transition: width 0.4s; }
+  .service-card:hover::after { width: 100%; }
+  .service-card:hover { background: rgba(201,144,58,0.05); transform: translateY(-4px); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 1.2rem; filter: saturate(0.7); transition: filter 0.3s, transform 0.3s; }
+  .service-card:hover .service-icon { filter: saturate(1); transform: scale(1.1); }
+  .service-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.7rem; color: var(--ivory); }
+  .service-desc { font-size: 0.85rem; color: #7a6050; line-height: 1.7; }
+  .service-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); margin-top: 1.2rem; font-style: italic; }
+
+  #gallery { position: relative; overflow: hidden; }
+  .gallery-header { margin-bottom: 3rem; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(3, 200px); gap: 8px; }
+  .gallery-item { border-radius: 2px; overflow: hidden; position: relative; background: var(--card); border: 1px solid var(--border); cursor: pointer; }
+  .gallery-item::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,5,0,0.7), transparent); opacity: 0; transition: opacity 0.4s; z-index: 1; }
+  .gallery-item:hover::before { opacity: 1; }
+  .gallery-item-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: var(--card); transition: transform 0.5s; }
+  .gallery-item:hover .gallery-item-inner { transform: scale(1.05); }
+  .gallery-label { position: absolute; bottom: 1rem; left: 1rem; font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--ivory); z-index: 2; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s; }
+  .gallery-item:hover .gallery-label { opacity: 1; transform: translateY(0); }
+  .gi-1 { grid-column: 1/5; grid-row: 1/3; }
+  .gi-2 { grid-column: 5/9; grid-row: 1/2; }
+  .gi-3 { grid-column: 9/13; grid-row: 1/2; }
+  .gi-4 { grid-column: 5/7; grid-row: 2/4; }
+  .gi-5 { grid-column: 7/11; grid-row: 2/3; }
+  .gi-6 { grid-column: 11/13; grid-row: 2/4; }
+  .gi-7 { grid-column: 1/5; grid-row: 3/4; }
+  .gi-8 { grid-column: 7/11; grid-row: 3/4; }
+
+  #why { background: var(--card); }
+  #why::before { content: ''; display: block; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin-bottom: 0; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .why-visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 400px; }
+  .why-mandala { font-size: 12rem; opacity: 0.08; animation: spin-slow 40s linear infinite; position: absolute; }
+  .why-features { position: relative; z-index: 1; width: 100%; }
+  .why-feature { display: flex; gap: 1.2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+  .why-feature:last-child { border-bottom: none; }
+  .feature-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: rgba(201,144,58,0.2); font-style: italic; line-height: 1; flex-shrink: 0; width: 3rem; }
+  .feature-text h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .feature-text p { font-size: 0.82rem; color: #6a5040; line-height: 1.7; }
+  .why-visual-card { position: relative; z-index: 1; width: 100%; text-align: center; padding: 2rem; }
+  .why-temple-icon { font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 0 40px rgba(201,144,58,0.4)); animation: pulse-glow 3s ease-in-out infinite; }
+  @keyframes pulse-glow { 0%, 100% { filter: drop-shadow(0 0 30px rgba(201,144,58,0.3)); } 50% { filter: drop-shadow(0 0 60px rgba(201,144,58,0.6)); } }
+  .why-quote { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold-light); font-style: italic; margin-bottom: 0.5rem; }
+  .why-est { font-size: 0.78rem; color: #5a4030; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2rem; }
+  .why-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+  .why-stat-box { background: var(--bg); padding: 1.5rem; text-align: center; transition: background 0.3s; }
+  .why-stat-box:hover { background: rgba(201,144,58,0.06); }
+  .why-stat-value { font-size: 1.4rem; color: var(--gold-light); font-family: 'Playfair Display', serif; display: block; margin-bottom: 0.3rem; }
+  .why-stat-label { font-size: 0.7rem; color: #4a3020; letter-spacing: 0.1em; text-transform: uppercase; }
+  .kolam-ring { position: absolute; border-radius: 50%; border: 1px dashed rgba(201,144,58,0.15); animation: spin-slow 30s linear infinite reverse; }
+  .kolam-ring-1 { width: 320px; height: 320px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .kolam-ring-2 { width: 240px; height: 240px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 20s; }
+  .kolam-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); opacity: 0.3; }
+
+  .marquee-section { overflow: hidden; padding: 1.5rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .marquee-track { display: flex; gap: 3rem; white-space: nowrap; animation: marquee 25s linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .marquee-item { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: #5a4030; display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+  .marquee-dot { color: var(--gold); font-size: 0.5rem; }
+
+  #testimonials { overflow: hidden; }
+  .testimonials-header { margin-bottom: 3rem; }
+  .testimonials-track { display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 1rem; scroll-snap-type: x mandatory; }
+  .testimonials-track::-webkit-scrollbar { display: none; }
+  .testimonial-card { min-width: 320px; max-width: 380px; background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 2px; scroll-snap-align: start; flex-shrink: 0; position: relative; transition: border-color 0.3s; }
+  .testimonial-card:hover { border-color: rgba(201,144,58,0.5); }
+  .quote-mark { font-family: 'Playfair Display', serif; font-size: 4rem; color: rgba(201,144,58,0.15); line-height: 0.5; margin-bottom: 1rem; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: #c4a87a; line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+  .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--crimson), var(--maroon)); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ivory); }
+  .author-name { font-size: 0.85rem; font-weight: 500; color: var(--ivory); }
+  .author-event { font-size: 0.72rem; color: #5a4030; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+  .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.8rem; }
+
+  #packages { background: var(--card); }
+  #packages::before { content: ''; display: block; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border); margin-top: 3rem; }
+  .package-card { background: var(--bg); padding: 2.5rem 2rem; position: relative; transition: background 0.3s; }
+  .package-card.featured { background: rgba(139,26,26,0.15); }
+  .package-card:hover { background: rgba(201,144,58,0.06); }
+  .package-badge { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .package-badge::after { content: ''; flex: 1; height: 1px; background: rgba(232,117,10,0.3); }
+  .package-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .package-price { font-size: 0.75rem; color: #6a5040; margin-bottom: 1.5rem; }
+  .package-price strong { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--gold-light); font-style: italic; display: block; line-height: 1.1; }
+  .package-features { list-style: none; margin-bottom: 2rem; }
+  .package-features li { font-size: 0.83rem; color: #7a6050; padding: 0.5rem 0; border-bottom: 1px solid rgba(201,144,58,0.08); display: flex; align-items: center; gap: 0.6rem; }
+  .package-features li::before { content: '◆'; font-size: 0.4rem; color: var(--gold); flex-shrink: 0; }
+  .package-btn { width: 100%; padding: 0.8rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid rgba(201,144,58,0.4); background: transparent; color: var(--gold); cursor: pointer; transition: all 0.3s; border-radius: 2px; }
+  .package-btn:hover, .package-card.featured .package-btn { background: linear-gradient(135deg, var(--gold), #8B5E0A); color: var(--deep); border-color: transparent; }
+
+  #contact { position: relative; }
+  .contact-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+  .contact-icon { font-size: 1.2rem; width: 20px; text-align: center; }
+  .contact-text { font-size: 0.85rem; color: #9a8070; line-height: 1.6; }
+  .contact-text strong { color: var(--ivory); font-weight: 500; display: block; margin-bottom: 0.2rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #6a5040; }
+  .form-input, .form-select, .form-textarea { background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--ivory); padding: 0.75rem 1rem; font-size: 0.88rem; font-family: 'Poppins', sans-serif; border-radius: 2px; transition: border-color 0.3s; outline: none; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: rgba(201,144,58,0.6); background: rgba(201,144,58,0.04); }
+  .form-select option { background: var(--bg); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit { background: linear-gradient(135deg, var(--gold), #8B5E0A); color: var(--deep); border: none; padding: 0.9rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 2px; transition: opacity 0.3s, transform 0.2s; margin-top: 0.5rem; }
+  .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+  .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  footer { background: #050200; border-top: 1px solid var(--border); padding: 4rem 5vw 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold-light); margin-bottom: 0.5rem; }
+  .footer-brand p { font-size: 0.82rem; color: #4a3020; line-height: 1.7; max-width: 280px; margin-bottom: 1.5rem; }
+  .social-links { display: flex; gap: 0.8rem; }
+  .social-link { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: #6a5040; text-decoration: none; font-size: 0.9rem; border-radius: 2px; transition: all 0.3s; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.6rem; }
+  .footer-links a { font-size: 0.82rem; color: #4a3020; text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: #c9a870; }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 0.75rem; color: #3a2010; }
+
+  .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(5,2,0,0.92); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 2px; padding: 2.5rem; max-width: 500px; width: 90%; transform: translateY(20px); transition: transform 0.4s; position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #6a5040; font-size: 1.2rem; cursor: pointer; transition: color 0.3s; }
+  .modal-close:hover { color: var(--ivory); }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .why-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 160px); }
+    .gi-1 { grid-column: 1/4; grid-row: 1/2; } .gi-2 { grid-column: 4/7; grid-row: 1/2; }
+    .gi-3 { grid-column: 1/3; grid-row: 2/3; } .gi-4 { grid-column: 3/5; grid-row: 2/3; }
+    .gi-5 { grid-column: 5/7; grid-row: 2/3; } .gi-6 { grid-column: 1/4; grid-row: 3/4; }
+    .gi-7 { grid-column: 4/7; grid-row: 3/4; } .gi-8 { grid-column: 1/7; grid-row: 4/5; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Wonderful <span>Events</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Book Now</button>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <svg class="mandala-bg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="240" stroke="#C9903A" stroke-width="1"/>
+    <circle cx="250" cy="250" r="200" stroke="#C9903A" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="160" stroke="#C9903A" stroke-width="1"/>
+    <circle cx="250" cy="250" r="120" stroke="#C9903A" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="80" stroke="#C9903A" stroke-width="1"/>
+    <circle cx="250" cy="250" r="40" stroke="#C9903A" stroke-width="0.5"/>
+    <g transform="translate(250,250)">
+      <line x1="0" y1="-240" x2="0" y2="240" stroke="#C9903A" stroke-width="0.5"/>
+      <line x1="-240" y1="0" x2="240" y2="0" stroke="#C9903A" stroke-width="0.5"/>
+      <line x1="-170" y1="-170" x2="170" y2="170" stroke="#C9903A" stroke-width="0.5"/>
+      <line x1="170" y1="-170" x2="-170" y2="170" stroke="#C9903A" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(250,250)">
+      <ellipse cx="0" cy="-180" rx="18" ry="40" fill="none" stroke="#C9903A" stroke-width="0.5" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-180" rx="18" ry="40" fill="none" stroke="#C9903A" stroke-width="0.5" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-180" rx="18" ry="40" fill="none" stroke="#C9903A" stroke-width="0.5" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-180" rx="18" ry="40" fill="none" stroke="#C9903A" stroke-width="0.5" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-180" rx="18" ry="40" fill="none" stroke="#C9903A" stroke-width="0.5" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-180" rx="18" ry="40" fill="none" stroke="#C9903A" stroke-width="0.5" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-180" rx="18" ry="40" fill="none" stroke="#C9903A" stroke-width="0.5" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-180" rx="18" ry="40" fill="none" stroke="#C9903A" stroke-width="0.5" transform="rotate(315)"/>
+    </g>
+  </svg>
+
+  <div style="position:relative; z-index:1; max-width:900px;">
+    <div class="hero-ornament">✦ &nbsp; शुभ कार्यक्रम &nbsp; ✦</div>
+    <h1>Craft Your <em>Dream</em><br>Indian Celebration</h1>
+    <p class="hero-tagline">Traditional elegance meets modern grandeur — for every sacred moment</p>
+    <div class="hero-divider"><div class="hero-divider-diamond">◆ ◆ ◆</div></div>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary">Explore Packages</a>
+      <a href="#gallery" class="btn-secondary">View Gallery</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="1200">0</span><div class="stat-label">Events Decorated</div></div>
+      <div class="stat"><span class="stat-num" data-target="15">0</span><div class="stat-label">Years of Artistry</div></div>
+      <div class="stat"><span class="stat-num" data-target="98">0</span><div class="stat-label">% Happy Families</div></div>
+      <div class="stat"><span class="stat-num" data-target="50">0</span><div class="stat-label">Expert Decorators</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our <em>Signature</em> Services</h2>
+    <p class="section-desc">From intimate mehendi ceremonies to grand wedding celebrations — every occasion deserves the grandeur of tradition.</p>
+  </div>
+  <div class="services-grid" id="services-grid"></div>
+</section>
+
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label">Our Portfolio</div>
+    <h2 class="section-title">Events That <em>Stole Hearts</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item gi-1"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#3d0a0a,#1a0505);font-size:6rem;">🌹</div><div class="gallery-label">Grand Wedding — Chennai</div></div>
+    <div class="gallery-item gi-2"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#1a0d00,#3d2000);font-size:4rem;">🪔</div><div class="gallery-label">Deepam Ceremony</div></div>
+    <div class="gallery-item gi-3"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#0d1a00,#1a3d00);font-size:4rem;">🌿</div><div class="gallery-label">Nature-Themed Sangeet</div></div>
+    <div class="gallery-item gi-4"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#1a001a,#3d003d);font-size:4rem;">💐</div><div class="gallery-label">Floral Mandap</div></div>
+    <div class="gallery-item gi-5"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#1a0a00,#401500);font-size:4rem;">🎊</div><div class="gallery-label">Reception Gala</div></div>
+    <div class="gallery-item gi-6"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#001a1a,#003d3d);font-size:5rem;">✨</div><div class="gallery-label">Anniversary Gala</div></div>
+    <div class="gallery-item gi-7"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#1a1a00,#3d3d00);font-size:4rem;">🌙</div><div class="gallery-label">Engagement Night</div></div>
+    <div class="gallery-item gi-8"><div class="gallery-item-inner" style="background:linear-gradient(135deg,#1a0510,#3d0020);font-size:4rem;">🎋</div><div class="gallery-label">Cradle Ceremony</div></div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="why-grid">
+    <div class="reveal">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Rooted in <em>Tradition,</em><br>Crafted with Love</h2>
+      <p class="section-desc" style="margin-bottom:2.5rem;">We breathe life into your vision by blending centuries-old Indian aesthetics with contemporary design sensibilities.</p>
+      <div class="why-features" id="why-features"></div>
+    </div>
+    <div class="why-visual reveal" style="transition-delay:0.3s">
+      <div class="kolam-ring kolam-ring-1"></div>
+      <div class="kolam-ring kolam-ring-2"></div>
+      <div class="kolam-dot" style="top:18%;left:50%;margin-left:-3px;"></div>
+      <div class="kolam-dot" style="top:82%;left:50%;margin-left:-3px;"></div>
+      <div class="kolam-dot" style="top:50%;left:14%;margin-top:-3px;"></div>
+      <div class="kolam-dot" style="top:50%;right:14%;margin-top:-3px;"></div>
+      <div class="why-visual-card">
+        <div class="why-temple-icon">🛕</div>
+        <div class="why-quote">"Where memories become art"</div>
+        <div class="why-est">Wonderful Events · Est. 2009</div>
+        <div class="why-stats-grid">
+          <div class="why-stat-box"><span class="why-stat-value">Tamil Nadu</span><span class="why-stat-label">Primary Coverage</span></div>
+          <div class="why-stat-box"><span class="why-stat-value">Pan India</span><span class="why-stat-label">Destination Events</span></div>
+          <div class="why-stat-box"><span class="why-stat-value">🌸 Floral</span><span class="why-stat-label">Daily Fresh Sourcing</span></div>
+          <div class="why-stat-box"><span class="why-stat-value">🪷 Kolam</span><span class="why-stat-label">Traditional Artistry</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-label">Client Stories</div>
+    <h2 class="section-title">Families Who <em>Trusted Us</em></h2>
+  </div>
+  <div class="testimonials-track" id="testimonials-track"></div>
+  <div style="display:flex;gap:0.5rem;justify-content:center;margin-top:1.5rem" id="testimonial-dots"></div>
+</section>
+
+<section id="packages">
+  <div style="text-align:center;margin-bottom:0.5rem" class="reveal">
+    <div class="section-label" style="justify-content:center">Investment in Memories</div>
+    <h2 class="section-title" style="text-align:center">Choose Your <em>Package</em></h2>
+    <p class="section-desc" style="margin:0 auto;text-align:center">Every package includes our dedicated team, premium materials, and a promise of perfection.</p>
+  </div>
+  <div class="packages-grid" id="packages-grid"></div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem;">Begin Your <em style="font-style:italic;color:var(--gold-light);">Dream</em> Journey</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#8a7060;line-height:1.8;margin:1rem 0 2rem;">Let's have a conversation about your special day. We'd love to hear your vision and bring it to life.</p>
+      <div class="contact-detail">
+        <span class="contact-icon">📍</span>
+        <div class="contact-text"><strong>Visit Our Studio</strong>No. 42, Lawsons Road, Cantonment<br>Tiruchirappalli, Tamil Nadu 620001</div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-icon">📞</span>
+        <div class="contact-text"><strong>Call Us Anytime</strong>+91 98765 43210 | +91 87654 32109</div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-icon">✉️</span>
+        <div class="contact-text"><strong>Email Us</strong>hello@wonderfulevents.in</div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-icon">🕐</span>
+        <div class="contact-text"><strong>Studio Hours</strong>Mon – Sat: 9 AM – 7 PM | Sun: By Appointment</div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <form class="contact-form" id="main-contact-form" onsubmit="submitMainForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" id="cf-name" type="text" placeholder="Arjun Kumar" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input class="form-input" id="cf-phone" type="tel" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" id="cf-email" type="email" placeholder="arjun@example.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Event Type</label>
+            <select class="form-select" id="cf-event-type">
+              <option>Wedding Decoration</option>
+              <option>Engagement / Nischayathartham</option>
+              <option>Mehendi Ceremony</option>
+              <option>Sangeet Night</option>
+              <option>Birthday Celebration</option>
+              <option>Naming Ceremony</option>
+              <option>Anniversary</option>
+              <option>Corporate Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event Date</label>
+            <input class="form-input" id="cf-date" type="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expected Guest Count</label>
+          <select class="form-select" id="cf-guests">
+            <option>Below 100</option>
+            <option>100 – 300</option>
+            <option>300 – 500</option>
+            <option>500 – 1000</option>
+            <option>Above 1000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell Us Your Vision</label>
+          <textarea class="form-textarea" id="cf-message" placeholder="Describe your dream event — themes, colours, special elements you'd love..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="cf-submit">Send Enquiry ✦</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Wonderful Events</h3>
+      <p>Crafting extraordinary celebrations rooted in the rich tapestry of Indian tradition. Every event is our masterpiece.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" aria-label="Instagram">📸</a>
+        <a class="social-link" href="#" aria-label="Facebook">📘</a>
+        <a class="social-link" href="#" aria-label="YouTube">▶</a>
+        <a class="social-link" href="#" aria-label="Pinterest">📌</a>
+        <a class="social-link" href="#" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#">Wedding Decor</a></li>
+        <li><a href="#">Engagement Setup</a></li>
+        <li><a href="#">Mehendi Stage</a></li>
+        <li><a href="#">Floral Design</a></li>
+        <li><a href="#">Lighting Design</a></li>
+        <li><a href="#">Theme Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Occasions</h4>
+      <ul class="footer-links">
+        <li><a href="#">Hindu Weddings</a></li>
+        <li><a href="#">Tamil Weddings</a></li>
+        <li><a href="#">Naming Ceremony</a></li>
+        <li><a href="#">Birthday Parties</a></li>
+        <li><a href="#">Anniversaries</a></li>
+        <li><a href="#">Corporate Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Wonderful Events Decoration Team · Tiruchirappalli, Tamil Nadu · All rights reserved</p>
+    <p class="footer-copy" style="color:#2a1808;">Made with ♥ for beautiful Indian celebrations</p>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:2rem;margin-bottom:0.5rem">🌸</div>
+    <h3>Quick Booking Request</h3>
+    <p style="font-family:'Cormorant Garamond',serif;color:#7a6050;margin-bottom:1.5rem;">Share the basics — our team will call you within 2 hours!</p>
+    <form class="contact-form" id="modal-form" onsubmit="submitModal(event)">
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input class="form-input" id="mf-name" type="text" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">WhatsApp Number</label>
+        <input class="form-input" id="mf-phone" type="tel" placeholder="+91 98765 43210" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Event Type</label>
+        <select class="form-select" id="mf-event-type">
+          <option>Wedding</option><option>Engagement</option>
+          <option>Mehendi</option><option>Birthday</option>
+          <option>Anniversary</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Approximate Event Date</label>
+        <input class="form-input" id="mf-date" type="date">
+      </div>
+      <button type="submit" class="form-submit" id="mf-submit">Request Callback ✦</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FIREBASE SDK (modular v10)
+══════════════════════════════════════════ -->
+<script type="module">
+  import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // ── Your Firebase config ──
+  const firebaseConfig = {
+    apiKey:            "AIzaSyDNglU6dXq3w7tSFJc-eoAgjEbqtLStd2k",
+    authDomain:        "mail-62dea.firebaseapp.com",
+    databaseURL:       "https://mail-62dea-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId:         "mail-62dea",
+    storageBucket:     "mail-62dea.firebasestorage.app",
+    messagingSenderId: "992737576409",
+    appId:             "1:992737576409:web:a9fce099fe2f215d7e45c8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getDatabase(app);
+
+  // ── Helper: save to Firebase ──
+  async function saveToFirebase(collection, data) {
+    const entry = { ...data, submittedAt: new Date().toISOString() };
+    await push(ref(db, collection), entry);
+  }
+
+  // ── Main contact form ──
+  window.submitMainForm = async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('cf-submit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    try {
+      await saveToFirebase('enquiries', {
+        name:      document.getElementById('cf-name').value.trim(),
+        phone:     document.getElementById('cf-phone').value.trim(),
+        email:     document.getElementById('cf-email').value.trim(),
+        eventType: document.getElementById('cf-event-type').value,
+        eventDate: document.getElementById('cf-date').value,
+        guests:    document.getElementById('cf-guests').value,
+        message:   document.getElementById('cf-message').value.trim(),
+        source:    'contact-form'
+      });
+      showToast('✨ Enquiry sent! We\'ll get back to you shortly.');
+      document.getElementById('main-contact-form').reset();
+    } catch (err) {
+      console.error('Firebase error:', err);
+      showToast('⚠️ Could not send. Please call us directly.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Enquiry ✦';
+    }
+  };
+
+  // ── Modal quick-booking form ──
+  window.submitModal = async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('mf-submit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    try {
+      await saveToFirebase('quick_bookings', {
+        name:      document.getElementById('mf-name').value.trim(),
+        phone:     document.getElementById('mf-phone').value.trim(),
+        eventType: document.getElementById('mf-event-type').value,
+        eventDate: document.getElementById('mf-date').value,
+        source:    'modal-booking'
+      });
+      closeModal();
+      showToast('🎉 Thank you! Our team will call you within 2 hours.');
+      document.getElementById('modal-form').reset();
+    } catch (err) {
+      console.error('Firebase error:', err);
+      showToast('⚠️ Could not send. Please WhatsApp us directly.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Request Callback ✦';
+    }
+  };
+</script>
+
+<!-- ══════════════════════════════════════════
+     APP LOGIC (non-module)
+══════════════════════════════════════════ -->
+<script>
+const services = [
+  { icon: '💒', name: 'Wedding Decoration',  desc: "From the sacred mandap to the grand reception hall — we transform every corner into a dream you've always imagined.", price: 'Starting ₹75,000' },
+  { icon: '💍', name: 'Engagement Setup',    desc: 'Nischayathartham & modern engagement setups with floral backdrops, ring ceremony decor, and photo booths.', price: 'Starting ₹25,000' },
+  { icon: '🌿', name: 'Mehendi & Haldi',     desc: 'Vibrant, earthy decor with marigold garlands, folk art elements, and festive ambiance that celebrates tradition.', price: 'Starting ₹15,000' },
+  { icon: '🎤', name: 'Sangeet & Reception', desc: 'Dance floor setups, DJ stages, photo walls, and atmospheric lighting for the most memorable night of your celebration.', price: 'Starting ₹40,000' },
+  { icon: '🎂', name: 'Birthday Celebrations', desc: 'From 1st birthday cradle ceremonies to milestone anniversary parties — themed setups for every age and personality.', price: 'Starting ₹8,000' },
+  { icon: '🏢', name: 'Corporate Events',    desc: 'Professional yet elegant setups for product launches, award nights, and corporate galas with your brand identity woven in.', price: 'Starting ₹30,000' },
+  { icon: '🌸', name: 'Naming Ceremony',     desc: "Delicate floral cradle setups, traditional hanging decorations, and divine ambiance for your little one's first celebration.", price: 'Starting ₹10,000' },
+  { icon: '🎆', name: 'Theme Events',        desc: 'Rajasthani palace, Kerala boat, Mughal garden — any Indian theme executed with authentic props and stunning scenography.', price: 'Starting ₹50,000' },
+];
+
+const reasons = [
+  { title: 'Authentic Indian Artistry',   desc: 'Our decorators are trained in classical Indian aesthetics from Rajasthani rangoli to Kerala theyyam motifs.' },
+  { title: 'Premium Floral Sourcing',     desc: 'Fresh roses, marigolds, and jasmine sourced daily from Madurai & Ooty flower markets for peak freshness.' },
+  { title: 'Complete On-Site Team',       desc: 'A dedicated 10+ member crew handles setup, maintenance, and teardown — you focus only on celebrating.' },
+  { title: 'Photography-Ready Setups',   desc: 'Every installation is designed with depth, texture, and lighting to be stunning in both photos and video.' },
+];
+
+const testimonials = [
+  { initials: 'PL', name: 'Priya & Lakshman',       event: 'Wedding — Tiruchirappalli', rating: 5, text: 'Our wedding felt like it was straight from a fairy tale. The marigold mandap and jasmine chandelier left all 700 guests speechless. Wonderful Events exceeded every expectation!' },
+  { initials: 'SK', name: 'Sunita Krishnaswamy',    event: "Daughter's 1st Birthday — Chennai", rating: 5, text: 'The Saraswathi theme for my daughter\'s cradle ceremony was breathtaking. Every little detail from the silver urli to the tender coconut décor was perfect and authentic.' },
+  { initials: 'RV', name: 'Ramesh & Valli',          event: 'Golden Anniversary — Madurai', rating: 5, text: 'After 50 years together, we wanted something truly grand. The team recreated our original wedding mandap from old photos. We were moved to tears. Truly outstanding work.' },
+  { initials: 'AM', name: 'Aakash Mehta',            event: 'Corporate Gala — Coimbatore', rating: 5, text: "We needed traditional decor for our company's 25th anniversary. The Chettinad-inspired setup was sophisticated, culture-rich, and absolutely impressed our stakeholders." },
+  { initials: 'DK', name: 'Divya & Karthik',         event: 'Engagement — Trichy', rating: 5, text: 'The rose petal engagement backdrop was so beautiful that it looked unreal in photos. The team was punctual, professional, and incredibly creative. Highly recommend!' },
+];
+
+const packages = [
+  { name: 'Kalyana',  badge: 'Intimate',        featured: false, price: '₹45,000',   note: ' onwards (up to 200 guests)',    features: ['Mandap decoration','Entrance arch with flowers','Stage backdrop (8×12 ft)','Basic table centerpieces','Flower pathway (20 ft)','Setup & teardown included'] },
+  { name: 'Mahotsav', badge: 'Most Popular ✦', featured: true,  price: '₹1,20,000', note: ' onwards (up to 600 guests)',    features: ['Premium floral mandap','Grand entrance gate','Photo wall & ring setup','Centrepieces for 50 tables','Mehendi & haldi stage','Fairy light ceiling canopy','Jasmine garland drapes','Dedicated coordinator'] },
+  { name: 'Utsav',    badge: 'Grand',           featured: false, price: '₹2,50,000', note: ' onwards (unlimited guests)',    features: ['Palace-level mandap','Imported flowers & drapes','Themed entrance experience','Full venue transformation','Sangeet & reception setup','Balloon & lighting design','Caricature & photo booths','3-day event coverage','24×7 on-site support'] },
+];
+
+function renderServices() {
+  document.getElementById('services-grid').innerHTML = services.map(s => `
+    <div class="service-card reveal">
+      <div class="service-icon">${s.icon}</div>
+      <div class="service-name">${s.name}</div>
+      <div class="service-desc">${s.desc}</div>
+      <div class="service-price">${s.price}</div>
+    </div>`).join('');
+}
+
+function renderReasons() {
+  document.getElementById('why-features').innerHTML = reasons.map((r,i) => `
+    <div class="why-feature">
+      <div class="feature-num">0${i+1}</div>
+      <div class="feature-text"><h3>${r.title}</h3><p>${r.desc}</p></div>
+    </div>`).join('');
+}
+
+function renderTestimonials() {
+  const track = document.getElementById('testimonials-track');
+  const dots  = document.getElementById('testimonial-dots');
+  track.innerHTML = testimonials.map(t => `
+    <div class="testimonial-card">
+      <div class="stars">${'★'.repeat(t.rating)}</div>
+      <div class="quote-mark">"</div>
+      <div class="testimonial-text">${t.text}</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">${t.initials}</div>
+        <div><div class="author-name">${t.name}</div><div class="author-event">${t.event}</div></div>
+      </div>
+    </div>`).join('');
+  dots.innerHTML = testimonials.map((_,i) =>
+    `<div style="width:${i===0?'20px':'8px'};height:4px;border-radius:2px;background:${i===0?'var(--gold)':'rgba(201,144,58,0.2)'};transition:all 0.3s;cursor:pointer" onclick="scrollTestimonial(${i})"></div>`
+  ).join('');
+}
+
+function renderPackages() {
+  document.getElementById('packages-grid').innerHTML = packages.map(p => `
+    <div class="package-card ${p.featured?'featured':''} reveal">
+      <div class="package-badge">${p.badge}</div>
+      <div class="package-name">${p.name}</div>
+      <div class="package-price"><strong>${p.price}</strong>${p.note}</div>
+      <ul class="package-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <button class="package-btn" onclick="openModal()">Book ${p.name}</button>
+    </div>`).join('');
+}
+
+function renderMarquee() {
+  const items = ['Weddings','Engagements','Mehendi Ceremonies','Sangeet Nights','Birthday Galas','Naming Ceremonies','Anniversaries','Corporate Events','Reception Dinners','Mandap Designs'];
+  document.getElementById('marquee-track').innerHTML = [...items,...items].map(i =>
+    `<div class="marquee-item"><span class="marquee-dot">◆</span>${i}<span class="marquee-dot">◆</span></div>`
+  ).join('');
+}
+
+function scrollTestimonial(idx) {
+  const track = document.getElementById('testimonials-track');
+  const cards = track.querySelectorAll('.testimonial-card');
+  if (cards[idx]) cards[idx].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});
+  document.querySelectorAll('#testimonial-dots div').forEach((d,i) => {
+    d.style.width = i===idx?'20px':'8px';
+    d.style.background = i===idx?'var(--gold)':'rgba(201,144,58,0.2)';
+  });
+}
+
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + (target === 98 ? '%' : '+');
+      if (current >= target) clearInterval(timer);
+    }, 25);
+  });
+}
+
+function setupReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+let counted = false;
+const heroObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !counted) { animateCounters(); counted = true; }
+});
+heroObs.observe(document.querySelector('.hero-stats'));
+
+function openModal()  { document.getElementById('modal-overlay').classList.add('open');    document.body.style.overflow='hidden'; }
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); document.body.style.overflow=''; }
+function handleOverlayClick(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#c9903a,#8b5e0a);color:#1a0500;padding:1rem 2rem;border-radius:2px;font-size:0.85rem;z-index:999;font-weight:500;box-shadow:0 8px 30px rgba(201,144,58,0.3);animation:fadeUp 0.4s ease both;white-space:nowrap';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+let menuOpen = false;
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  const links = document.querySelector('.nav-links');
+  links.style.cssText = menuOpen
+    ? 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(13,5,0,0.98);padding:2rem;gap:1.5rem;border-bottom:1px solid var(--border);z-index:99'
+    : 'display:none';
+}
+
+// Init
+renderServices();
+renderReasons();
+renderTestimonials();
+renderPackages();
+renderMarquee();
+setTimeout(setupReveal, 100);
+</script>
+</body>
+</html>
